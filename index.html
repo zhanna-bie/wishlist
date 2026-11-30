@@ -388,7 +388,7 @@ let fl=0;function fxloop(t){if(t&&t-fl<15){requestAnimationFrame(fxloop);return}
 
 
 /* finale 9/9 */
-function finale(){sfx('finale',1)||chime();buzz([60,60,60,60,120]);
+function finale(){gcE('all-9','Відкрив усі 9');sfx('finale',1)||chime();buzz([60,60,60,60,120]);
  const f=$('fin');f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),7000);
  if(still)return;const C=['#ffd27a','#fff3d6','#f1b9b1','#ff6b5a','#e8c48a'];
  for(let k=0;k<11;k++)setTimeout(()=>{const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.14+Math.random()*.34),c=C[k%5],c2=C[(k+2)%5];
@@ -402,7 +402,8 @@ function prog(){$('progT').textContent=`Відкрито ${seen.size} / ${L.leng
 function next(){if(!order.length){const rest=[...L.keys()].filter(i=>!seen.has(i));order=(rest.length?rest:[...L.keys()]);for(let i=order.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[order[i],order[j]]=[order[j],order[i]]}}return order.pop()}
 
 const ov=$('ov'),card=$('card');let busy=false,openIdx=-1;
-function show(i){openIdx=i;seen.add(i);prog();const l=L[i],m=l.p[0];
+function gcE(path,title){try{window.goatcounter&&goatcounter.count({path,title,event:true})}catch(e){}}
+function show(i){openIdx=i;seen.add(i);prog();gcE('gift-'+(i+1),'Відкрив подарунок: '+L[i].t);const l=L[i],m=l.p[0];
  card.innerHTML=`<div class="band"></div><div class="top"><small>Подарунок ${pad(i+1)} / ${pad(L.length)}</small><button class="x" id="cx" aria-label="Закрити">✕</button></div>
  <div class="ph"><img src="${m[0]}.jpg" alt="${esc(m[1])}"></div><h2 id="ct">${l.t}</h2><ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="acts">${m[2]?`<a class="pri" href="${m[2]}" target="_blank" rel="noopener">Подивитися в магазині</a>`:''}<button id="cmore">Усі варіанти</button><button id="cagain">Потрусити ще</button></div>`;
@@ -493,7 +494,10 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
  function wave(){if(!document.hidden&&live<3){one(0);if(Math.random()<.35)one(900+Math.random()*1500)}setTimeout(wave,9000+Math.random()*9000)}
  setTimeout(wave,2500)}
 
+
+addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a)gcE('shop-click','Перехід у магазин: '+(a.closest('[id^="g-"],.card')?.querySelector('h2,h3')?.textContent||a.href))},true);
 /* tap on empty background: sparkle puff */
 addEventListener('click',e=>{if(!window.FXP||e.target.closest('a,button,input,label,img,.ov,.globe,.tk,.ticket,.card,.sw,.bar'))return;
  const C=['#ffd27a','#fff3d6','#f1b9b1','#e8c48a'];for(let i=0;i<26;i++){const a=Math.random()*6.283,v=1+Math.random()*3.2;FXP({x:e.clientX,y:e.clientY,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:1.2+Math.random()*1.8,l:1,dl:.02,g:.06,c:C[i%4]})}});
-</script></body></html>
+</script><script data-goatcounter="https://zhanna-wishlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
