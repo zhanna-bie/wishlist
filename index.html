@@ -350,7 +350,8 @@ function chime(){if(muted||!ac)return;const t0=ac.currentTime;[1047,1319,1568,20
 
 /* haptics: Android vibrate, iPhone switch trick */
 const hap=$('hap');
-function buzz(p){try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}try{hap.click()}catch(e){}}
+function hapt(){try{const l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();document.head.removeChild(l)}catch(e){}}
+function buzz(p){try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}hapt()}
 
 /* globe physics */
 const globe=$('globe'),gc=$('gsnow'),gx=gc.getContext('2d');let GW,GH;
@@ -408,7 +409,7 @@ function show(i){openIdx=i;seen.add(i);prog();const l=L[i],m=l.p[0];
  card.scrollTop=0;ov.classList.add('on');document.body.classList.add('lock');
  const g=globe.getBoundingClientRect(),c=card.getBoundingClientRect();
  if(!still)card.animate([{transform:`translate(${g.left+g.width/2-(c.left+c.width/2)}px,${g.top+g.height*.4-(c.top+c.height/2)}px) scale(.12) rotate(-14deg)`,opacity:.2},{transform:'translate(0,-12px) scale(1.04) rotate(1deg)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.2,.9,.3,1.2)'});
- $('cx').onclick=closeCard;$('cagain').onclick=()=>{closeCard();setTimeout(shake,250)};
+ $('cx').onclick=closeCard;$('cagain').onclick=()=>{buzz(25);closeCard();setTimeout(shake,250)};
  $('cmore').onclick=()=>{closeCard();const t=$('g-'+i);setTimeout(()=>{t.scrollIntoView({behavior:still?'auto':'smooth',block:'start'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')},80)};
  setTimeout(()=>$('cx').focus({preventScroll:true}),50)}
 function closeCard(){ov.classList.remove('on');document.body.classList.remove('lock');openIdx=-1;if(seen.size===L.length&&!finDone){finDone=true;setTimeout(finale,350)}}
@@ -425,7 +426,7 @@ function shake(power=1){if(busy)return;if(ov.classList.contains('on'))closeCard(
 $('shakeBtn').onclick=()=>{enableMotion();shake()};
 globe.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake()}});
 /* drag / tap globe */
-globe.addEventListener('pointerdown',e=>{unlock();sfx('snow',.5);drag={x:e.clientX,t:Date.now(),last:e.clientX,dist:0};globe.setPointerCapture(e.pointerId)});
+globe.addEventListener('pointerdown',e=>{unlock();buzz(15);sfx('snow',.5);drag={x:e.clientX,t:Date.now(),last:e.clientX,dist:0};globe.setPointerCapture(e.pointerId)});
 globe.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.last;drag.last=e.clientX;drag.dist+=Math.abs(dx);
  const target=Math.max(-22,Math.min(22,(e.clientX-drag.x)*.18));av=target-ang;ang=target;for(const p of P){p.vx+=dx*.00012*(Math.random()+.5);p.vy-=Math.abs(dx)*.00005}
  if(drag.dist>380&&!busy){drag.dist=0;shake(1.3)}});
