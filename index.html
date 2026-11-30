@@ -56,7 +56,7 @@ main,header,footer{position:relative;z-index:2}
 .list{padding:10px 14px 30px;background:linear-gradient(var(--bg),#2d0309)}
 .list-head{text-align:center;margin:0 0 24px}
 .list-head .script{font-size:clamp(46px,12vw,72px)}
-.list-head p{margin:6px 0 0;font:300 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream2)}
+.list-head p:not(.script){margin:6px 0 0;font:300 15px Oswald,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--cream2)}
 .tickets{max-width:600px;margin:0 auto;display:grid;gap:26px}
 .t{--n:14px;position:relative;background:var(--cream);color:var(--ink);border-radius:20px;scroll-margin-top:20px;
  -webkit-mask:radial-gradient(circle var(--n) at 0 var(--cut),#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% var(--cut),#0000 98%,#000) right/51% 100% no-repeat;
@@ -223,10 +223,11 @@ T.innerHTML=L.map((l,i)=>{const [m,...rest]=l.p;
  return `<article class="t" id="g-${i}"><div class="band"></div><div class="th"><h3>${l.t}</h3><span>${pad(i+1)}</span></div><div class="perf"></div><div class="tb">${l.note?`<p class="note">${l.note}</p>`:''}<ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>${main}${cap}${strip}${l.m?`<div class="links">${l.m.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}</div>`:''}</div></article>`}).join('');
 
 /* lights */
-const lg=document.getElementById('lights');let ls='<path d="M0 8 Q100 60 200 20 T400 14" fill="none" stroke="#e9d3b8" stroke-width="1.5" vector-effect="non-scaling-stroke"/>';
-const cols=['#ffd27a','#fff3ea','#ff6b5a'];
-for(let k=1;k<20;k++){const t=k/20;const x=400*t;const y=t<.5?(1-2*t)**2*8+2*(2*t)*(1-2*t)*60+(2*t)**2*20:((1-(2*t-1))**2*20+2*(2*t-1)*(1-(2*t-1))*-20+(2*t-1)**2*14);ls+=`<circle cx="${x}" cy="${y+6}" r="4" fill="${cols[k%3]}"/>`}
-lg.innerHTML=ls;
+const lg=document.getElementById('lights');const cols=['#ffd27a','#fff3ea','#ff6b5a'];
+function lights(){const W=Math.max(320,innerWidth),n=Math.round(W/46);lg.setAttribute('viewBox',`0 0 ${W} 70`);lg.setAttribute('preserveAspectRatio','none');
+ const y=t=>12+Math.sin(t*Math.PI*2)*14+Math.sin(t*Math.PI)*22;let d='';for(let k=0;k<=60;k++){const t=k/60;d+=(k?'L':'M')+(W*t).toFixed(1)+' '+y(t).toFixed(1)}
+ let h=`<path d="${d}" fill="none" stroke="#e9d3b8" stroke-width="1.5"/>`;for(let k=1;k<n;k++){const t=k/n;h+=`<circle cx="${(W*t).toFixed(1)}" cy="${(y(t)+7).toFixed(1)}" r="4.5" fill="${cols[k%3]}"/>`}lg.innerHTML=h}
+lights();addEventListener('resize',lights);
 
 /* page snow */
 {const c=document.getElementById('snow'),x=c.getContext('2d');let W,H;const f=[];
@@ -263,7 +264,7 @@ function shake(){if(busy)return;busy=true;
   busy=false},still?100:1100)}
 let motionOn=false,last=0,prev=null;
 function onMotion(e){const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;if(prev){const d=Math.abs(a.x-prev.x)+Math.abs(a.y-prev.y)+Math.abs(a.z-prev.z);const now=Date.now();if(d>26&&now-last>1800){last=now;shake()}}prev={x:a.x,y:a.y,z:a.z}}
-async function enableMotion(){if(motionOn)return;try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')return}if('ondevicemotion' in window){addEventListener('devicemotion',onMotion);motionOn=true;hint.textContent='Тепер просто потруси телефон'}}catch(e){}}
+async function enableMotion(){if(motionOn)return;try{if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){const r=await DeviceMotionEvent.requestPermission();if(r!=='granted')return}if('ondevicemotion' in window){addEventListener('devicemotion',onMotion);motionOn=true;if(matchMedia('(pointer:coarse)').matches)hint.textContent='Тепер просто потруси телефон'}}catch(e){}}
 document.getElementById('shakeBtn').onclick=()=>{enableMotion();shake()};
 globe.addEventListener('click',()=>{enableMotion();shake()});
 globe.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shake()}});
