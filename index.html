@@ -90,12 +90,20 @@ header,main,footer,.lights{position:relative;z-index:2}
 .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-weight:600;font-size:15px}
 .go{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--red);color:var(--cream);font:500 13px Oswald,sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .more-h{margin:22px 0 10px;font:300 13px Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 6px;scroll-padding-inline:22px;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .strip a,.strip figure{flex:0 0 42%;scroll-snap-align:start;margin:0;color:inherit;text-decoration:none}
 .strip img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff}
 .strip span{display:block;margin-top:6px;font-size:13px;font-weight:600;line-height:1.3}
 .strip a span{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.sw{position:relative}
+.sw::after{content:"";position:absolute;top:0;right:-22px;width:46px;height:calc(100% - 6px);background:linear-gradient(90deg,transparent,var(--cream));pointer-events:none;transition:opacity .2s}
+.sw.end::after{opacity:0}
+.more-h{display:flex;justify-content:space-between;align-items:center}
+.more-h em{font-style:normal;color:var(--red)}
+.bar{position:relative;height:24px;margin-top:8px;cursor:pointer;touch-action:none}
+.bar::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:2px;background:rgba(163,18,31,.18)}
+.bar i{position:absolute;top:5px;left:0;height:14px;border-radius:7px;background:var(--red);box-shadow:0 2px 6px rgba(163,18,31,.35);transition:width .2s}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .links a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--red);color:var(--red);font:500 14px Oswald,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 footer{text-align:center;padding:34px 16px calc(46px + env(safe-area-inset-bottom));background:#2d0309}
@@ -192,7 +200,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <svg class="lights" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true" id="lights"></svg>
 
 <main class="list" id="list">
- <div class="list-head"><p class="script">мій список</p><p>9 подарунків · бюджет 1000–1200 ₴</p></div>
+ <div class="list-head"><p class="script">мій список</p></div>
  <div class="tickets" id="tickets"></div>
 </main>
 <footer><p class="script">Дякую, Санто!</p><p>Таємний Санта 2026</p></footer>
@@ -204,25 +212,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 const tm=id=>'https://www.temu.com/ua/g-'+id+'.html';
 const L=[
  {n:'Рюкзак',t:'Рюкзак',s:'bag-1',
-  li:['Міський, тканинний, не надто спортивний','<b>Чорний</b>, 20–25 л','Нормальна якість. Можна не з Temu'],
+  li:['Міський, тканинний, місткий, не надто спортивний','<b>Чорний</b>, 20–25 л','Нормальна якість. Можна не з Temu'],
   p:[['bag-1','Цей, у чорному кольорі',tm('606607706573243')],['bag-2','Або такий',tm('601099893551686')],['bag-mine','Мій зараз, розмір як у нього','']]},
- {n:'Чохол на Mac',t:'Чохол на MacBook',s:'case-1',
-  note:'MacBook Air 13.6", M2, модель <b>A2681</b>.<br>На Temu: Модель <b>13.6Air (A3113/A2681/A3240)</b>, Стиль <b>«Вирізаний логотип»</b>.',
-  li:['Тверда накладка на сам ноутбук','Яскравий, з малюнком. Найкраще з Людиною-павуком'],
-  p:[['case-1','Цей подобається найбільше',tm('601104944166340')],['case-2','Або такий',tm('605884205860808')]],
-  m:[['Інші чохли з вирізаним логотипом','https://www.temu.com/ua/search_result.html?search_key=macbook%20air%2013.6%20case%20print%20logo%20cutout']]},
  {n:'Шкарпетки',t:'Шкарпетки',s:'socks-1',
   li:['Розмір <b>40–41</b>','Теплі й довгі, хоча б 5–10 пар','Однотонні або з малюнками'],
   p:[['socks-1','Пухнасті',tm('601099606126885')],['socks-2','Флісові',tm('601104991598447')],['socks-3','Смугасті',tm('601099665270258')],['socks-4','З написами',tm('601099992384553')],['socks-5','З сердечками',tm('601101345683484')],['socks-6','Однотонні',tm('601099530386763')]]},
  {n:'Шарф і шапка',t:'Шарф і шапка',s:'scarf-1',
   li:['Шарф щільний, не тонкий, не дуже довгий','Краще <b>чорний</b>. Ще ок світло-сірий або бежевий','Шапка тепла, щоб не продувало: чорна, бежева або сіра','Шарф і шапка мають пасувати одне до одного за кольором'],
   p:[['scarf-1','Шарф в\'язаний, подобається найбільше (у чорному)',tm('607668429238536')],['scarf-2','Шарф з бахромою',tm('607104983256139')],['hat-1','Шапка',tm('601099654189119')]]},
- {n:'Повітро­дувка',t:'Повітродувка для компа',s:'duster-2',
-  li:['Акумуляторна, безщітковий мотор','Кілька швидкостей, зарядка USB-C'],
-  p:[['duster-1','Така',tm('601102106606346')],['duster-2','Або така, з екраном',tm('607060590702768')]]},
- {n:'М\'ячик',t:'М\'ячик з пупирками',s:'ball',
-  li:['Твердий, з шипами, близько 9 см'],
-  p:[['ball','Червоний, 9 см','https://rozetka.com.ua/ua/388637583/p388637583/']]},
+ {n:'Чохол на Mac',t:'Чохол на MacBook',s:'case-1',
+  note:'MacBook Air 13.6", M2, модель <b>A2681</b>.<br>На Temu: Модель <b>13.6Air (A3113/A2681/A3240)</b>, Стиль <b>«Вирізаний логотип»</b>.',
+  li:['Тверда накладка на сам ноутбук','Яскравий, з малюнком. Найкраще з Людиною-павуком'],
+  p:[['case-1','Цей подобається найбільше',tm('601104944166340')],['case-2','Або такий',tm('605884205860808')]],
+  m:[['Інші чохли з вирізаним логотипом','https://www.temu.com/ua/search_result.html?search_key=macbook%20air%2013.6%20case%20print%20logo%20cutout']]},
  {n:'Постіль',t:'Постільна білизна',s:'bed-1',
   note:'На сторінці комплекту обери:<br>Розмір комплекту: <b>Півтораспальний</b><br>Тип простирадла: <b>Без резинки</b><br>Розмір наволочок: <b>50×70</b>',
   li:['Магазин Malva, бязь Gold','Однотонна, без малюнків. Не синя, не зелена, не жовта'],
@@ -231,6 +233,12 @@ const L=[
  {n:'Килимок',t:'Килимок на стіл',s:'mat-0',
   li:['<b>90×40 см</b>, більше не треба','Чорно-білий','Гумова основа, щоб не їздив, прошиті краї'],
   p:[['mat-0','Цей подобається найбільше','https://hard.rozetka.com.ua/ua/620893823/p620893823/'],['mat-5','Хвиля',tm('601105752418930')],['mat-6','Японський пейзаж',tm('601099589990031')],['mat-3','Пейзаж тушшю',tm('601099721505652')],['mat-4','Dark Series',tm('601100400767083')],['mat-2','SHLab Сакура','https://hard.rozetka.com.ua/ua/387787497/p387787497/']]},
+ {n:'М\'ячик',t:'М\'ячик з пупирками',s:'ball',
+  li:['Твердий, з шипами, близько 9 см'],
+  p:[['ball','Червоний, 9 см','https://rozetka.com.ua/ua/388637583/p388637583/']]},
+ {n:'Повітро­дувка',t:'Повітродувка для компа',s:'duster-2',
+  li:['Акумуляторна, безщітковий мотор','Кілька швидкостей, зарядка USB-C'],
+  p:[['duster-1','Така',tm('601102106606346')],['duster-2','Або така, з екраном',tm('607060590702768')]]},
  {n:'Дрібниці',t:'Дрібниці',s:'clips',
   li:['Кліпси для джинсів'],
   p:[['clips','Кліпси для джинсів',tm('601100688332020')]]}
@@ -246,8 +254,18 @@ $('tickets').innerHTML=L.map((l,i)=>{const [m,...rest]=l.p;
  const img=`<img src="${m[0]}.jpg" alt="${esc(m[1])}" loading="lazy">`;
  const main=m[2]?`<a class="main" href="${m[2]}" target="_blank" rel="noopener">${img}</a>`:`<div class="main">${img}</div>`;
  const cap=`<div class="cap"><span>${esc(m[1])}</span>${m[2]?`<a class="go" href="${m[2]}" target="_blank" rel="noopener">У магазин</a>`:''}</div>`;
- const strip=rest.length?`<p class="more-h">Ще варіанти</p><div class="strip">${rest.map(p=>p[2]?`<a href="${p[2]}" target="_blank" rel="noopener"><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></a>`:`<figure><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></figure>`).join('')}</div>`:'';
+ const strip=rest.length?`<p class="more-h"><span>Ще варіанти · ${rest.length}</span>${rest.length>2?'<em>гортай →</em>':''}</p><div class="sw"><div class="strip">${rest.map(p=>p[2]?`<a href="${p[2]}" target="_blank" rel="noopener"><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></a>`:`<figure><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></figure>`).join('')}</div></div>${rest.length>2?'<div class="bar" role="scrollbar" aria-label="Прокрутити варіанти"><i></i></div>':''}`:'';
  return `<article class="t" id="g-${i}"><div class="band"></div><div class="th"><h3>${l.t}</h3><span>${pad(i+1)}</span></div><div class="perf"></div><div class="tb">${l.note?`<p class="note">${l.note}</p>`:''}<ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>${main}${cap}${strip}${l.m?`<div class="links">${l.m.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}</div>`:''}</div></article>`}).join('');
+
+/* sliders */
+document.querySelectorAll('.tb').forEach(tb=>{const st=tb.querySelector('.strip'),bar=tb.querySelector('.bar'),sw=tb.querySelector('.sw');if(!st)return;
+ const th=bar&&bar.querySelector('i');
+ const upd=()=>{const max=st.scrollWidth-st.clientWidth;sw.classList.toggle('end',st.scrollLeft>=max-4);if(!bar)return;const bw=bar.clientWidth,w=Math.max(44,bw*st.clientWidth/st.scrollWidth);th.style.width=w+'px';th.style.left=(max>0?st.scrollLeft/max:0)*(bw-w)+'px'};
+ st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,50);st.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd,{once:true}));
+ if(bar){let on=false;const go=e=>{const r=bar.getBoundingClientRect(),w=th.offsetWidth,f=Math.max(0,Math.min(1,(e.clientX-r.left-w/2)/(r.width-w)));st.scrollLeft=f*(st.scrollWidth-st.clientWidth)};
+  bar.addEventListener('pointerdown',e=>{on=true;bar.setPointerCapture(e.pointerId);st.style.scrollSnapType='none';go(e)});
+  bar.addEventListener('pointermove',e=>{if(on)go(e)});
+  const end=()=>{on=false;st.style.scrollSnapType=''};bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end)}});
 
 /* garland */
 const lg=$('lights'),lc=['#ffd27a','#fff3ea','#ff6b5a'];
@@ -266,7 +284,12 @@ lights();addEventListener('resize',lights);
 let ac=null,muted=false;try{muted=localStorage.getItem('wl-mute')==='1'}catch(e){}
 const sndB=$('snd');sndB.classList.toggle('muted',muted);
 sndB.onclick=()=>{muted=!muted;sndB.classList.toggle('muted',muted);try{localStorage.setItem('wl-mute',muted?'1':'0')}catch(e){}if(!muted){unlock();bells(4)}};
-function unlock(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}if(ac&&ac.state==='suspended')ac.resume()}
+let silentEl=null;
+function unlock(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ if(!silentEl){try{silentEl=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.play().catch(()=>{})}catch(e){}}
+ if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)ac=new A()}
+ if(ac&&ac.state!=='running'){ac.resume();try{const b=ac.createBuffer(1,1,22050),src=ac.createBufferSource();src.buffer=b;src.connect(ac.destination);src.start(0)}catch(e){}}}
+['touchend','pointerup','click'].forEach(ev=>addEventListener(ev,()=>{if(!muted)unlock()},{passive:true}));
 function bells(n){if(muted||!ac)return;const t0=ac.currentTime;for(let k=0;k<n;k++){const t=t0+k*0.07+Math.random()*0.03;const f=[1568,1760,2093,2349,2637][Math.random()*5|0];
  for(const [m,g] of [[1,.12],[2.76,.05],[5.4,.025]]){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.005);v.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.65)}}}
 function chime(){if(muted||!ac)return;const t0=ac.currentTime;[1047,1319,1568,2093].forEach((f,k)=>{const t=t0+k*.09,o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.12,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+1)})}
