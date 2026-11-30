@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лист Санті</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тепло, весело, коротко
+   IDEA: крафтові конверти висять на мотузках з прищіпками й гірляндою; конверт злітає з мотузки до тебе і відкривається
+   PICTURE: конверти з кольоровою маркою-фото і сургучем
+   COLOUR and TYPE: бордова ніч, крафт, червоний сургуч, кремовий; Dela Gothic One + Onest
+   LAYOUT: заголовок по центру, ряди мотузок, лист вилітає з конверта поверх */
+:root{--bg:#160509;--text:#fff1e6;--muted:#e3c4bb;--red:#c81d2a;--red-d:#9c0f1c;--accent:#c81d2a;--r:10px;
+--kraft:#c99a68;--kraft-d:#b1834f;--kraft-ink:#3a1a0b;--paper:#f6ead8;--paper-ink:#2a1309;--paper-head:#b3131f;--paper-muted:#5b4031}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(90% 55% at 50% 0%,#33091a 0%,var(--bg) 65%) fixed,var(--bg);color:var(--text);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+@media (hover:hover) and (pointer:fine){body,button,a{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='42' viewBox='0 0 34 42'%3E%3Ccircle cx='17' cy='29' r='11' fill='%23fff' stroke='%23333' stroke-width='1.5'/%3E%3Ccircle cx='17' cy='12' r='8' fill='%23fff' stroke='%23333' stroke-width='1.5'/%3E%3Crect x='9' y='1' width='16' height='5' rx='1' fill='%23222'/%3E%3Crect x='6' y='5' width='22' height='2.5' rx='1' fill='%23222'/%3E%3Ccircle cx='14' cy='11' r='1.2' fill='%23222'/%3E%3Ccircle cx='20' cy='11' r='1.2' fill='%23222'/%3E%3Cpath d='M17 13l6 1.5-6 1z' fill='%23ff7a1a'/%3E%3Cpath d='M10 20h14v3H10z' fill='%23d9232f'/%3E%3Ccircle cx='17' cy='27' r='1.2' fill='%23222'/%3E%3Ccircle cx='17' cy='32' r='1.2' fill='%23222'/%3E%3C/svg%3E") 6 2,auto}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+.top{text-align:center;padding:clamp(48px,8vw,110px) 20px clamp(8px,2vw,20px)}
+.top h1{margin:0;font:400 clamp(56px,12vw,150px)/.88 "Dela Gothic One",sans-serif;letter-spacing:-.04em}
+.top h1 span{color:var(--red)}
+
+.lines{max-width:1120px;margin:0 auto;padding:10px 0 30px}
+.line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(14px,3.5vw,44px);padding:40px clamp(16px,4vw,60px) 34px}
+.line.solo{grid-template-columns:1fr;justify-items:center}.line.solo .hang{width:min(100%,calc(50% - 8px))}
+.rope{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible;pointer-events:none}
+.rope path{fill:none;stroke:#e9d3b8;stroke-width:2.2}
+.rope circle{animation:tw 2.4s ease-in-out infinite alternate}
+.rope circle:nth-of-type(3n){animation-delay:-.8s}.rope circle:nth-of-type(3n+1){animation-delay:-1.6s}
+@keyframes tw{from{opacity:1}to{opacity:.35}}
+
+.hang{position:relative;display:block;width:100%;border:0;padding:0;background:none;font:inherit;color:var(--kraft-ink)}
+.swing{display:block;transform-origin:50% -30px;animation:sway 4.6s ease-in-out infinite alternate}
+.hang:nth-child(2n) .swing{animation-delay:-1.7s}.hang:nth-child(3n) .swing{animation-delay:-3.1s}
+@keyframes sway{from{transform:rotate(-2.4deg)}to{transform:rotate(2.4deg)}}
+.hang:hover .swing{animation-play-state:paused}
+.pin{position:absolute;left:50%;top:-32px;width:13px;height:40px;margin-left:-6.5px;background:linear-gradient(90deg,#dcb987,#b78953);border-radius:3px;box-shadow:0 2px 3px rgba(0,0,0,.45);z-index:4}
+.pin::after{content:"";position:absolute;left:3.5px;top:15px;width:6px;height:6px;border-radius:50%;background:#7a5530}
+.hang.away .envb{visibility:hidden}
+.hang:focus-visible{outline:3px solid var(--text);outline-offset:8px;border-radius:var(--r)}
+
+.envb{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r);background:var(--kraft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .18 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:0 18px 30px rgba(0,0,0,.5);perspective:700px}
+.envb .pocket{position:absolute;inset:0;border-radius:var(--r);overflow:hidden}
+.envb .pocket::before,.envb .pocket::after{content:"";position:absolute;bottom:0;width:62%;height:70%;background:rgba(80,45,15,.09)}
+.envb .pocket::before{left:0;clip-path:polygon(0 0,100% 100%,0 100%)}
+.envb .pocket::after{right:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.flapb{position:absolute;inset:0 0 auto;height:56%;transform-origin:top;transition:transform .45s cubic-bezier(.5,0,.3,1);z-index:2}
+.flapb::before{content:"";position:absolute;inset:0;background:var(--kraft-d);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:var(--r) var(--r) 0 0;filter:drop-shadow(0 3px 2px rgba(60,30,10,.35))}
+.envb.open .flapb{transform:rotateX(180deg)}
+.stampb{position:absolute;right:8%;top:11%;width:31%;aspect-ratio:4/5;padding:6px;background:#fff;transform:rotate(4deg);z-index:3;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.stampb::before{content:"";position:absolute;inset:-5px;pointer-events:none;background:radial-gradient(circle,var(--kraft) 0 3.4px,transparent 3.9px) 0 0/10px 10px repeat-x,radial-gradient(circle,var(--kraft) 0 3.4px,transparent 3.9px) 0 100%/10px 10px repeat-x,radial-gradient(circle,var(--kraft) 0 3.4px,transparent 3.9px) 0 0/10px 10px repeat-y,radial-gradient(circle,var(--kraft) 0 3.4px,transparent 3.9px) 100% 0/10px 10px repeat-y}
+.stampb img{display:block;width:100%;height:100%;object-fit:cover}
+.waxb{position:absolute;left:50%;top:56%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0414c,var(--red-d) 70%);box-shadow:0 3px 0 #640a13;z-index:3;transition:opacity .2s}
+.waxb::after{content:"";position:absolute;inset:11px;border:2px solid rgba(255,220,220,.55);border-radius:50%}
+.envb.open .waxb{opacity:0}
+.lab{position:absolute;left:6%;right:6%;bottom:10%;font:400 clamp(20px,2.6vw,32px)/1 "Dela Gothic One",sans-serif;letter-spacing:-.02em;text-align:center;z-index:3}
+
+.fly{position:fixed;z-index:20;margin:0;pointer-events:none;will-change:transform}
+.fly .envb{width:100%}
+
+.foot{text-align:center;padding:16px 20px 70px;font:400 clamp(32px,6vw,68px)/1 "Dela Gothic One",sans-serif;letter-spacing:-.03em;color:var(--red)}
+
+/* letter */
+.ov{position:fixed;inset:0;z-index:30;background:rgba(8,1,3,0);display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:28px 12px 48px;pointer-events:none;visibility:hidden;transition:background .3s}
+.ov.on{background:rgba(8,1,3,.82);pointer-events:auto;visibility:visible}
+.letter{position:relative;width:min(860px,100%);background:var(--paper);color:var(--paper-ink);border-radius:var(--r);padding:clamp(34px,5vw,58px) clamp(20px,5vw,56px) 32px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.letter::before{content:"";position:absolute;inset:0 0 auto;height:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--paper) 16px 32px)}
+.letter h2{margin:6px 0 16px;padding-right:56px;font:400 clamp(38px,6.5vw,66px)/.95 "Dela Gothic One",sans-serif;letter-spacing:-.035em;color:var(--paper-head);text-wrap:balance}
+.note{margin:0 0 20px;padding:14px 18px;border:2px dashed var(--accent);border-radius:var(--r)}
+.note b,.letter li b{color:var(--accent)}
+.letter ul{margin:0 0 26px;padding-left:22px;color:var(--paper-muted)}
+.letter li{margin:6px 0}.letter li::marker{color:var(--accent)}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px;margin:10px 0 24px}
+.pic{margin:0;display:flex;flex-direction:column;gap:10px;color:inherit;text-decoration:none}
+.pic.main{grid-column:span 2;grid-row:span 2}
+.pic .ph{display:block;border-radius:var(--r);overflow:hidden;border:5px solid #fff;aspect-ratio:1;box-shadow:0 6px 16px rgba(60,30,10,.15);background:#fff}
+.pic.main .ph{aspect-ratio:auto;flex:1;min-height:0}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s}
+a.pic:hover img{transform:scale(1.04)}
+.pic .cap{font-weight:600;font-size:15px;line-height:1.3}
+.pic.main .cap{font-size:17px}
+.pic .go{align-self:flex-start;font-weight:800;font-size:14px;padding:8px 14px;border-radius:var(--r);background:var(--red);color:#fff}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.more a{display:inline-block;padding:12px 18px;border-radius:var(--r);border:2px solid var(--red);color:inherit;text-decoration:none;font-weight:800;font-size:15px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:28px}
+.cnt{font:400 18px "Dela Gothic One",sans-serif;color:var(--paper-muted);white-space:nowrap}
+.nav button,.x{font:800 15px Onest,sans-serif;border:2px solid currentColor;background:transparent;color:inherit;border-radius:var(--r);padding:10px 18px;min-height:46px}
+.nav button:hover,.x:hover{background:var(--paper-ink);color:var(--paper)}
+.x{position:absolute;right:16px;top:28px;width:46px;padding:0;font-size:20px;line-height:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+@media(max-width:600px){
+ .line{gap:14px;padding:40px 14px 30px}
+ .lab{font-size:17px;bottom:9%}
+ .waxb{width:32px;height:32px;margin:-16px 0 0 -16px}.waxb::after{inset:8px}
+ .ov{padding:0;align-items:stretch}.letter{min-height:100%;border-radius:0;padding:40px 16px 110px}
+ .x{position:fixed;top:18px;right:14px;z-index:3;background:var(--paper)}
+ .nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%);z-index:3}
+ .nav button{flex:1}
+ .pics{grid-template-columns:1fr 1fr;gap:18px 12px}
+ .pic.main{grid-column:1/-1;grid-row:auto}.pic.main .ph{aspect-ratio:1}
+}
+@media(prefers-reduced-motion:reduce){.swing,.rope circle{animation:none}.flapb,.ov{transition:none}}
+</style></head><body>
+<canvas id="snow"></canvas>
+<header class="top"><h1>Лист <span>Санті</span></h1></header>
+<main class="lines" id="wall"></main>
+<p class="foot">Дякую, Санто!</p>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="lt" aria-hidden="true"><article class="letter" id="letter"></article></div>
+<script>
+{
+const tm=id=>'https://www.temu.com/ua/g-'+id+'.html';
+const L=[
+ {n:'Рюкзак',t:'Рюкзак',s:'bag-1',
+  li:['Міський, тканинний, не надто спортивний','<b>Чорний</b>, 20–25 л','Нормальна якість. Можна не з Temu'],
+  p:[['bag-1','Цей, у чорному кольорі',tm('606607706573243')],['bag-2','Або такий',tm('601099893551686')],['bag-mine','Мій зараз, розмір як у нього','']]},
+ {n:'Чохол на Mac',t:'Чохол на MacBook',s:'case-1',
+  note:'MacBook Air 13.6", M2, модель <b>A2681</b>.<br>На Temu: Модель <b>13.6Air (A3113/A2681/A3240)</b>, Стиль <b>«Вирізаний логотип»</b>.',
+  li:['Тверда накладка на сам ноутбук','Яскравий, з малюнком. Найкраще з Людиною-павуком'],
+  p:[['case-1','Цей подобається найбільше',tm('601104944166340')],['case-2','Або такий',tm('605884205860808')]],
+  m:[['Інші чохли з вирізаним логотипом','https://www.temu.com/ua/search_result.html?search_key=macbook%20air%2013.6%20case%20print%20logo%20cutout']]},
+ {n:'Шкарпетки',t:'Шкарпетки',s:'socks-1',
+  li:['Розмір <b>40–41</b>','Теплі й довгі, хоча б 5–10 пар','Однотонні або з малюнками'],
+  p:[['socks-1','Пухнасті',tm('601099606126885')],['socks-2','Флісові',tm('601104991598447')],['socks-3','Смугасті',tm('601099665270258')],['socks-4','З написами',tm('601099992384553')],['socks-5','З сердечками',tm('601101345683484')],['socks-6','Однотонні',tm('601099530386763')]]},
+ {n:'Шарф і шапка',t:'Шарф і шапка',s:'scarf-1',
+  li:['Шарф щільний, не тонкий, не дуже довгий','Краще <b>чорний</b>. Ще ок світло-сірий або бежевий','Шапка тепла, щоб не продувало: чорна, бежева або сіра','Шарф і шапка мають пасувати одне до одного за кольором'],
+  p:[['scarf-1','Шарф в\'язаний, подобається найбільше (у чорному)',tm('607668429238536')],['scarf-2','Шарф з бахромою',tm('607104983256139')],['hat-1','Шапка',tm('601099654189119')]]},
+ {n:'Повітро­дувка',t:'Повітродувка для компа',s:'duster-2',
+  li:['Акумуляторна, безщітковий мотор','Кілька швидкостей, зарядка USB-C'],
+  p:[['duster-1','Така',tm('601102106606346')],['duster-2','Або така, з екраном',tm('607060590702768')]]},
+ {n:'М\'ячик',t:'М\'ячик з пупирками',s:'ball',
+  li:['Твердий, з шипами, близько 9 см'],
+  p:[['ball','Червоний, 9 см','https://rozetka.com.ua/ua/388637583/p388637583/']]},
+ {n:'Постіль',t:'Постільна білизна',s:'bed-1',
+  note:'На сторінці комплекту обери:<br>Розмір комплекту: <b>Півтораспальний</b><br>Тип простирадла: <b>Без резинки</b><br>Розмір наволочок: <b>50×70</b>',
+  li:['Магазин Malva, бязь Gold','Однотонна, без малюнків. Не синя, не зелена, не жовта'],
+  p:[['bed-1','Нівея, какао. Подобається найбільше','https://malva-style.com.ua/postilna-bilizna/komplekt-postilnoyi-bilizni-biaz-gold-niveia/'],['bed-2','Дейфіна, бежева','https://malva-style.com.ua/postilna-bilizna/komplekt-postilnoyi-bilizni-biaz-gold-deifina/'],['bed-3','Меланія, молочна з шоколадом','https://malva-style.com.ua/postilna-bilizna/komplekt-postilnoyi-bilizni-biaz-gold-melaniia/']],
+  m:[['Усі бежеві в Malva','https://malva-style.com.ua/postilna-bilizna/attr-48-196/']]},
+ {n:'Килимок',t:'Килимок на стіл',s:'mat-0',
+  li:['<b>90×40 см</b>, більше не треба','Чорно-білий','Гумова основа, щоб не їздив, прошиті краї'],
+  p:[['mat-0','Цей подобається найбільше','https://hard.rozetka.com.ua/ua/620893823/p620893823/'],['mat-5','Хвиля',tm('601105752418930')],['mat-6','Японський пейзаж',tm('601099589990031')],['mat-3','Пейзаж тушшю',tm('601099721505652')],['mat-4','Dark Series',tm('601100400767083')],['mat-2','SHLab Сакура','https://hard.rozetka.com.ua/ua/387787497/p387787497/']]},
+ {n:'Дрібниці',t:'Дрібниці',s:'clips',
+  li:['Кліпси для джинсів'],
+  p:[['clips','Кліпси для джинсів',tm('601100688332020')]]}
+];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wall=document.getElementById('wall'),ov=document.getElementById('ov'),box=document.getElementById('letter');
+const env=(l)=>`<span class="envb"><span class="pocket"></span><span class="flapb"></span><span class="waxb"></span><span class="lab">${l.n}</span></span>`;
+const bulbs=['#ff4b3e','#fff1e6','#ffb347'];
+function draw(){const n=innerWidth<600?2:3;let html='';
+ for(let r=0;r<L.length;r+=n){const row=L.slice(r,r+n);const W=1000;const k=row.length;
+  const xs=[0];for(let j=0;j<k;j++)xs.push(((j+.5)/k)*W);xs.push(W);
+  let d=`M${xs[0]} 10 `;const seg=[];for(let j=1;j<xs.length;j++){const a=xs[j-1],b=xs[j],m=(a+b)/2;d+=`Q${m} 50 ${b} 10 `;seg.push([a,b])}
+  const bl=[];for(const [a,b] of seg){const cnt=Math.max(1,Math.round((b-a)/90));for(let q=1;q<=cnt;q++){const t=q/(cnt+1);const x=a+(b-a)*t;const y=10+2*t*(1-t)*40+7;bl.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5" fill="${bulbs[(bl.length)%3]}"/>`)}}
+  html+=`<div class="line${k===1?' solo':''}" style="--n:${k}"><svg class="rope" viewBox="0 0 ${W} 64" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/>${bl.join('')}</svg>${row.map((l,j)=>{const i=r+j;return `<button class="hang" data-i="${i}" aria-label="Відкрити конверт: ${esc(l.t)}"><span class="pin"></span><span class="swing">${env(l)}</span></button>`}).join('')}</div>`}
+ wall.innerHTML=html}
+draw();let narrow=innerWidth<600;addEventListener('resize',()=>{if((innerWidth<600)!==narrow){narrow=!narrow;draw()}});
+
+let cur=-1,fly=null,busy=false;
+const hangOf=i=>wall.querySelector(`.hang[data-i="${i}"]`);
+function render(i){const l=L[i];
+ box.innerHTML=`<button class="x" id="x" aria-label="Закрити">✕</button><h2 id="lt">${l.t}</h2>${l.note?`<p class="note">${l.note}</p>`:''}<ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="pics">${l.p.map((p,k)=>{const cls='pic'+(k===0&&l.p.length>2?' main':'');const inner=`<span class="ph"><img src="${p[0]}.jpg" alt="${esc(p[1])}" loading="lazy"></span><span class="cap">${esc(p[1])}</span>${p[2]?'<span class="go">Відкрити в магазині</span>':''}`;return p[2]?`<a class="${cls}" href="${p[2]}" target="_blank" rel="noopener">${inner}</a>`:`<figure class="${cls}">${inner}</figure>`}).join('')}</div>
+ ${l.m?`<div class="more">${l.m.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}</div>`:''}
+ <div class="nav"><button id="pv">← Назад</button><span class="cnt">${i+1} / ${L.length}</span><button id="nx">Далі →</button></div>`;
+ document.getElementById('x').onclick=closeLetter;
+ document.getElementById('pv').onclick=()=>go(-1);
+ document.getElementById('nx').onclick=()=>go(1);}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function target(){const w=Math.min(innerWidth*.82,480);return {w,x:(innerWidth-w)/2,y:innerHeight*.5-w*.375}}
+async function openLetter(i){if(busy)return;busy=true;cur=i;render(i);
+ const h=hangOf(i),src=h.querySelector('.envb'),r=src.getBoundingClientRect();
+ if(!still){
+  fly=document.createElement('div');fly.className='fly';fly.innerHTML=env(L[i]);
+  Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});document.body.appendChild(fly);
+  h.classList.add('away');const t=target(),s=t.w/r.width;
+  await fly.animate([{transform:'translate(0,0) rotate(0) scale(1)'},{transform:`translate(${(t.x-r.left)*.5}px,${(t.y-r.top)*.5-60}px) rotate(-8deg) scale(${(1+s)/2})`,offset:.55},{transform:`translate(${t.x-r.left}px,${t.y-r.top}px) rotate(0) scale(${s})`}],{duration:560,easing:'cubic-bezier(.3,.7,.2,1)',fill:'forwards'}).finished;
+  fly.querySelector('.envb').classList.add('open');await wait(380);
+ }
+ ov.classList.add('on');ov.setAttribute('aria-hidden','false');ov.scrollTop=0;document.body.style.overflow='hidden';
+ if(!still){box.animate([{transform:'translateY(40vh) scale(.6)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.2,.8,.2,1)'});fly.animate([{opacity:1},{opacity:0}],{duration:300,fill:'forwards'})}
+ document.getElementById('x').focus();busy=false}
+function go(d){const prev=cur;cur=(cur+d+L.length)%L.length;
+ if(fly){hangOf(prev).classList.remove('away');hangOf(cur).classList.add('away');fly.innerHTML=env(L[cur]);fly.querySelector('.envb').classList.add('open');fly.style.width=hangOf(cur).querySelector('.envb').getBoundingClientRect().width+'px'}
+ render(cur);ov.scrollTop=0;
+ if(!still)box.animate([{transform:`translateX(${d*40}px)`,opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});
+ document.getElementById('x').focus()}
+async function closeLetter(){if(busy)return;busy=true;const h=hangOf(cur);
+ if(!still&&fly){
+  await box.animate([{transform:'none',opacity:1},{transform:'translateY(40vh) scale(.6)',opacity:0}],{duration:320,easing:'ease-in'}).finished;
+ }
+ ov.classList.remove('on');ov.setAttribute('aria-hidden','true');document.body.style.overflow='';
+ if(!still&&fly){
+  const src=h.querySelector('.envb');src.style.visibility='hidden';h.classList.remove('away');const r=src.getBoundingClientRect();src.style.visibility='';h.classList.add('away');
+  fly.getAnimations().forEach(a=>a.cancel());const t=target(),s=t.w/r.width;
+  Object.assign(fly.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',opacity:1});
+  fly.style.transform=`translate(${t.x-r.left}px,${t.y-r.top}px) scale(${s})`;
+  await wait(20);fly.querySelector('.envb').classList.remove('open');await wait(330);
+  await fly.animate([{transform:`translate(${t.x-r.left}px,${t.y-r.top}px) scale(${s})`},{transform:`translate(${(t.x-r.left)*.5}px,${(t.y-r.top)*.5-40}px) rotate(6deg) scale(${(1+s)/2})`,offset:.45},{transform:'translate(0,0) rotate(0) scale(1)'}],{duration:520,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished;
+  fly.remove();fly=null}
+ h.classList.remove('away');h.focus({preventScroll:true});busy=false}
+wall.addEventListener('click',e=>{const b=e.target.closest('.hang');if(b)openLetter(+b.dataset.i)});
+ov.addEventListener('click',e=>{if(e.target===ov)closeLetter()});
+addEventListener('keydown',e=>{if(!ov.classList.contains('on'))return;if(e.key==='Escape')closeLetter();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let sx=0,sy=0;box.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+box.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+
+const c=document.getElementById('snow'),x=c.getContext('2d');let W,H;const f=[];
+const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+for(let i=0;i<80;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+1,s:Math.random()*.6+.35,d:Math.random()*6});
+(function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,241,230,.8)';for(const p of f){x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();if(!still){p.y+=p.s;p.d+=.012;p.x+=Math.sin(p.d)*.45;if(p.y>H){p.y=-6;p.x=Math.random()*W}}}if(!still)requestAnimationFrame(tick)})();
+}
+</script></body></html>
