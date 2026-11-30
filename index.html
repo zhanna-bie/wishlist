@@ -125,12 +125,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 @media (pointer:fine){html,body,a,button,.globe,.bar,label{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='40' viewBox='0 0 30 40'%3E%3Cpath d='M20 38V12a7 7 0 0 0-14 0' fill='none' stroke='%233d040c' stroke-width='8.5' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M20 38V12a7 7 0 0 0-14 0' fill='none' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M20 38V12a7 7 0 0 0-14 0' fill='none' stroke='%23d9232f' stroke-width='6' stroke-dasharray='4 4'/%3E%3C/svg%3E") 4 12,auto!important}}
 .spk{position:fixed;z-index:9999;pointer-events:none;color:#ffd27a;font-size:13px;line-height:1;text-shadow:0 0 6px rgba(255,200,120,.8);animation:spk .7s ease-out forwards}
 @keyframes spk{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(90deg);opacity:0}}
-.bokeh{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;mix-blend-mode:screen;transition:opacity .8s}
-.bokeh i{position:absolute;border-radius:50%;filter:blur(var(--b));opacity:0;background:radial-gradient(circle,var(--c) 0%,var(--c) 18%,transparent 70%);animation:bk var(--d) ease-in-out var(--dl) infinite}
+.bokeh{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict;transition:opacity .8s}
+.bokeh.off{opacity:0}.bokeh.off i{animation-play-state:paused}
+.bokeh i{position:absolute;border-radius:50%;opacity:0;will-change:opacity,transform;background:radial-gradient(circle,var(--c) 0%,color-mix(in srgb,var(--c) 55%,transparent) 25%,transparent 70%);animation:bk var(--d) ease-in-out var(--dl) infinite}
 @keyframes bk{0%,100%{opacity:0;transform:translateY(0) scale(.85)}50%{opacity:var(--o);transform:translateY(-14px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.bokeh i{animation:none;opacity:calc(var(--o)*.6)}}
 </style></head><body>
-<audio id="bgm" src="music.mp3" loop preload="none" playsinline></audio>
+<audio id="bgm" src="music.mp3?v=3" loop preload="none" playsinline></audio>
 <div class="bokeh" aria-hidden="true" id="bokeh"></div>
 <canvas id="snow"></canvas>
 <canvas id="fx"></canvas>
@@ -288,8 +289,8 @@ lights();addEventListener('resize',lights);
 /* page snow */
 {const c=$('snow'),x=c.getContext('2d');let W,H;const f=[];
  const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
- for(let i=0;i<60;i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.8,s:Math.random()*.6+.3,d:Math.random()*6});
- (function tick(){x.clearRect(0,0,W,H);x.fillStyle='rgba(255,243,234,.7)';for(const p of f){x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();if(!still){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-6;p.x=Math.random()*W}}}if(!still)requestAnimationFrame(tick)})();}
+ for(let i=0;i<(innerWidth<700?36:60);i++)f.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.8,s:Math.random()*.6+.3,d:Math.random()*6});
+ (function tick(){if(document.hidden){requestAnimationFrame(tick);return}x.clearRect(0,0,W,H);x.fillStyle='rgba(255,243,234,.7)';for(const p of f){x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();if(!still){p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-6;p.x=Math.random()*W}}}if(!still)requestAnimationFrame(tick)})();}
 
 /* sound */
 let ac=null,muted=false;try{muted=localStorage.getItem('wl-mute')==='1'}catch(e){}
@@ -326,10 +327,14 @@ function gsize(){const r=gc.getBoundingClientRect(),d=Math.min(2,devicePixelRati
 gsize();addEventListener('resize',gsize);
 let ang=0,av=0,drag=null,energy=0;
 const P=[];for(let i=0;i<170;i++){const z=Math.random();P.push({x:.2+Math.random()*.6,y:.3+Math.random()*.6,vx:0,vy:0,z,r:.6+z*1.9})}
-function settleAll(){for(const p of P){const a=Math.random()*7,v=.01+Math.random()*.025;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v-.012}}
+function settleAll(){idleF=0;for(const p of P){const a=Math.random()*7,v=.01+Math.random()*.025;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v-.012}}
+let gVis=true,idleF=0;try{new IntersectionObserver(e=>{gVis=e[0].isIntersecting}).observe(globe)}catch(e){}
 (function loop(){
+ if(!gVis||document.hidden){requestAnimationFrame(loop);return}
  if(!drag){av+=-ang*.06;av*=.9;ang+=av}
- globe.style.transform=`rotate(${ang.toFixed(2)}deg)`;
+ let mv=Math.abs(av)>.003||!!drag;
+ if(mv||Math.abs(ang)>.01)globe.style.transform=`rotate(${ang.toFixed(2)}deg)`;
+ if(!mv&&idleF>40){requestAnimationFrame(loop);return}
  gx.clearRect(0,0,GW,GH);const s=GW/300;
  const push=av*.0006;
  for(const p of P){p.vx+=push*(p.y-.5)*-1;p.vy+=.00011*(.6+p.z);p.vx*=.975;p.vy*=.975;
@@ -337,8 +342,9 @@ function settleAll(){for(const p of P){const a=Math.random()*7,v=.01+Math.random
   p.x+=p.vx;p.y+=p.vy;const dx=p.x-.5,dy=p.y-.5,d=Math.hypot(dx,dy);
   if(d>.47){p.x=.5+dx/d*.47;p.y=.5+dy/d*.47;const n=-(p.vx*dx+p.vy*dy)/d;p.vx+=n*dx/d*1.4;p.vy+=n*dy/d*1.4;p.vx*=.5;p.vy*=.5}
   if(p.y>.82-p.z*.02&&Math.hypot(p.vx,p.vy)<.0015){p.y=.82-p.z*.02;p.vy=0;p.vx*=.8}
+  if(Math.abs(p.vx)+Math.abs(p.vy)>.0004)mv=true;
   gx.globalAlpha=.55+p.z*.45;gx.beginPath();gx.arc(p.x*GW,p.y*GH,p.r*s,0,7);gx.fillStyle='#fff';gx.fill()}
- gx.globalAlpha=1;requestAnimationFrame(loop)})();
+ gx.globalAlpha=1;idleF=mv?0:idleF+1;requestAnimationFrame(loop)})();
 
 /* burst fx */
 const fx=$('fx'),fxc=fx.getContext('2d');let FX=[];
@@ -401,7 +407,7 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   s.style.cssText=`left:${e.clientX+2}px;top:${e.clientY+4}px;--dx:${(Math.random()-.5)*36}px;--dy:${10+Math.random()*28}px;font-size:${9+Math.random()*7}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),720)},{passive:true})}
 
 /* bokeh lights */
-{const L2=document.getElementById("bokeh"),C=['#ffcf7a','#ffb35c','#ff8a6a','#f7ead6','#ffd9a0'];const n=innerWidth<700?14:24;
+{const L2=document.getElementById("bokeh"),C=['#ffcf7a','#ffb35c','#ff8a6a','#f7ead6','#ffd9a0'];const n=innerWidth<700?10:16;
  for(let i=0;i<n;i++){const e=document.createElement('i'),z=18+Math.random()*80;e.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--c:${C[i%5]};--b:${(Math.random()*4+1).toFixed(1)}px;--o:${(.45+Math.random()*.5).toFixed(2)};--d:${(4+Math.random()*6).toFixed(1)}s;--dl:${(-Math.random()*8).toFixed(1)}s`;L2.appendChild(e)}
- addEventListener('scroll',()=>{L2.style.opacity=scrollY>innerHeight*.8?.35:1},{passive:true})}
+ let bo=false;addEventListener('scroll',()=>{const o=scrollY>innerHeight*.9;if(o!==bo){bo=o;L2.classList.toggle('off',o)}},{passive:true})}
 </script></body></html>
