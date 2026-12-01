@@ -242,7 +242,7 @@ const IMGDIR='';const IM=k=>/^https?:/.test(k)?k:IMGDIR+k+'.jpg';
 const L=[
  {n:'Рюкзак',t:'Рюкзак',s:'bp-adidas-1',
   li:['Міський, тканинний, з <b>твердою спинкою</b>','Місткий, 23–30 л, з відділом під ноутбук','Підійде будь-який із варіантів'],
-  p:[['bp-adidas-1','Варіант 1: Adidas з пеналом, 23 л','https://www.adidas.ua/ryukzak-s-penalom-performance-ji8081-1'],['bp-tan-1','Варіант 2: Urban Planet B3 Text Tan, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-text-tan/p3054'],['bp-bubbles-1','Варіант 3: Urban Planet B3 Bubbles, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-bubbles-bw/p3383'],['bp-adidas-2','Варіант 4: Adidas Classic 3-Stripes, 27,5 л','https://www.adidas.ua/ryukzak-classic-back-to-school-3-stripes-performance-jd9563-1']]},
+  p:[['bp-adidas-1','Варіант 1: Adidas з пеналом, 23 л','https://www.adidas.ua/ryukzak-s-penalom-performance-ji8081-1'],['bp-adidas-2','Варіант 2: Adidas Classic 3-Stripes, 27,5 л','https://www.adidas.ua/ryukzak-classic-back-to-school-3-stripes-performance-jd9563-1'],['bp-bubbles-1','Варіант 3: Urban Planet B3 Bubbles, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-bubbles-bw/p3383'],['bp-tan-1','Варіант 4: Urban Planet B3 Text Tan, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-text-tan/p3054']]},
  {n:'Шкарпетки',t:'Шкарпетки',s:'socks-1',
   li:['Розмір <b>40–41</b>','Теплі й довгі, хоча б 5–10 пар','Однотонні або з малюнками'],
   p:[['socks-1','Пухнасті',tm('601099606126885')],['socks-2','Флісові',tm('601104991598447')],['socks-3','Смугасті',tm('601099665270258')],['socks-4','З написами',tm('601099992384553')],['socks-5','З сердечками',tm('601101345683484')],['socks-6','Однотонні',tm('601099530386763')]]},
@@ -289,7 +289,7 @@ $('tickets').innerHTML=L.map((l,i)=>{const [m,...rest]=l.p;
 /* sliders */
 document.querySelectorAll('.tb').forEach(tb=>{const st=tb.querySelector('.strip'),bar=tb.querySelector('.bar'),sw=tb.querySelector('.sw');if(!st)return;
  const th=bar&&bar.querySelector('i');
- const upd=()=>{const max=st.scrollWidth-st.clientWidth;sw.classList.toggle('end',st.scrollLeft>=max-4);if(!bar)return;const bw=bar.clientWidth,w=Math.max(44,bw*st.clientWidth/st.scrollWidth);th.style.width=w+'px';th.style.left=(max>0?st.scrollLeft/max:0)*(bw-w)+'px'};
+ const hint=tb.querySelector('.more-h em');const upd=()=>{const max=st.scrollWidth-st.clientWidth;const fits=max<=4;if(bar)bar.style.display=fits?'none':'';if(hint)hint.style.display=fits?'none':'';sw.classList.toggle('end',st.scrollLeft>=max-4);if(!bar)return;const bw=bar.clientWidth,w=Math.max(44,bw*st.clientWidth/st.scrollWidth);th.style.width=w+'px';th.style.left=(max>0?st.scrollLeft/max:0)*(bw-w)+'px'};
  st.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setTimeout(upd,50);st.querySelectorAll('img').forEach(im=>im.addEventListener('load',upd,{once:true}));
  if(bar){let on=false;const go=e=>{const r=bar.getBoundingClientRect(),w=th.offsetWidth,f=Math.max(0,Math.min(1,(e.clientX-r.left-w/2)/(r.width-w)));st.scrollLeft=f*(st.scrollWidth-st.clientWidth)};
   bar.addEventListener('pointerdown',e=>{on=true;bar.setPointerCapture(e.pointerId);st.style.scrollSnapType='none';go(e)});
