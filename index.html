@@ -238,10 +238,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 <script>
 {
 const tm=id=>'https://www.temu.com/ua/g-'+id+'.html';
+const IMGDIR='';const IM=k=>/^https?:/.test(k)?k:IMGDIR+k+'.jpg';
 const L=[
  {n:'Рюкзак',t:'Рюкзак',s:'bp-adidas-1',
   li:['Міський, тканинний, з <b>твердою спинкою</b>','Місткий, 23–30 л, з відділом під ноутбук','Підійде будь-який із варіантів'],
-  p:[['bp-adidas-1','Варіант 1: Adidas з пеналом, 23 л','https://www.adidas.ua/ryukzak-s-penalom-performance-ji8081-1'],['bp-tan-1','Варіант 2: Urban Planet B3 Text Tan, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-text-tan/p3054'],['bp-bubbles-1','Варіант 3: Urban Planet B3 Bubbles, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-bubbles-bw/p3383']]},
+  p:[['bp-adidas-1','Варіант 1: Adidas з пеналом, 23 л','https://www.adidas.ua/ryukzak-s-penalom-performance-ji8081-1'],['bp-tan-1','Варіант 2: Urban Planet B3 Text Tan, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-text-tan/p3054'],['bp-bubbles-1','Варіант 3: Urban Planet B3 Bubbles, 30 л','https://urbanplanet-streetwear.com/riukzak-urban-planet-b3-bubbles-bw/p3383'],['bp-adidas-2','Варіант 4: Adidas Classic 3-Stripes, 27,5 л','https://www.adidas.ua/ryukzak-classic-back-to-school-3-stripes-performance-jd9563-1']]},
  {n:'Шкарпетки',t:'Шкарпетки',s:'socks-1',
   li:['Розмір <b>40–41</b>','Теплі й довгі, хоча б 5–10 пар','Однотонні або з малюнками'],
   p:[['socks-1','Пухнасті',tm('601099606126885')],['socks-2','Флісові',tm('601104991598447')],['socks-3','Смугасті',tm('601099665270258')],['socks-4','З написами',tm('601099992384553')],['socks-5','З сердечками',tm('601101345683484')],['socks-6','Однотонні',tm('601099530386763')]]},
@@ -279,10 +280,10 @@ const $=id=>document.getElementById(id);
 
 /* tickets */
 $('tickets').innerHTML=L.map((l,i)=>{const [m,...rest]=l.p;
- const img=`<img src="${m[0]}.jpg" alt="${esc(m[1])}" loading="lazy">`;
+ const img=`<img src="${IM(m[0])}" alt="${esc(m[1])}" loading="lazy">`;
  const main=m[2]?`<a class="main" href="${m[2]}" target="_blank" rel="noopener">${img}</a>`:`<div class="main">${img}</div>`;
  const cap=`<div class="cap"><span>${esc(m[1])}</span>${m[2]?`<a class="go" href="${m[2]}" target="_blank" rel="noopener">У магазин</a>`:''}</div>`;
- const strip=rest.length?`<p class="more-h"><span>Ще варіанти · ${rest.length}</span>${rest.length>2?'<em>гортай →</em>':''}</p><div class="sw"><div class="strip">${rest.map(p=>p[2]?`<a href="${p[2]}" target="_blank" rel="noopener"><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></a>`:`<figure><img src="${p[0]}.jpg" alt="" loading="lazy"><span>${esc(p[1])}</span></figure>`).join('')}</div></div>${rest.length>2?'<div class="bar" role="scrollbar" aria-label="Прокрутити варіанти"><i></i></div>':''}`:'';
+ const strip=rest.length?`<p class="more-h"><span>Ще варіанти · ${rest.length}</span>${rest.length>2?'<em>гортай →</em>':''}</p><div class="sw"><div class="strip">${rest.map(p=>p[2]?`<a href="${p[2]}" target="_blank" rel="noopener"><img src="${IM(p[0])}" alt="" loading="lazy"><span>${esc(p[1])}</span></a>`:`<figure><img src="${IM(p[0])}" alt="" loading="lazy"><span>${esc(p[1])}</span></figure>`).join('')}</div></div>${rest.length>2?'<div class="bar" role="scrollbar" aria-label="Прокрутити варіанти"><i></i></div>':''}`:'';
  return `<article class="t" id="g-${i}"><div class="band"></div><div class="th"><h3>${l.t}</h3><span>${pad(i+1)}</span></div><div class="perf"></div><div class="tb">${l.note?`<p class="note">${l.note}</p>`:''}<ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>${main}${cap}${strip}${l.m?`<div class="links">${l.m.map(a=>`<a href="${a[1]}" target="_blank" rel="noopener">${a[0]}</a>`).join('')}</div>`:''}</div></article>`}).join('');
 
 /* sliders */
@@ -405,7 +406,7 @@ const ov=$('ov'),card=$('card');let busy=false,openIdx=-1;
 function gcE(path,title){try{window.goatcounter&&goatcounter.count({path,title,event:true})}catch(e){}}
 function show(i){openIdx=i;seen.add(i);prog();gcE('gift-'+(i+1),'Відкрив подарунок: '+L[i].t);const l=L[i],m=l.p[0];
  card.innerHTML=`<div class="band"></div><div class="top"><small>Подарунок ${pad(i+1)} / ${pad(L.length)}</small><button class="x" id="cx" aria-label="Закрити">✕</button></div>
- <div class="ph"><img src="${m[0]}.jpg" alt="${esc(m[1])}"></div><h2 id="ct">${l.t}</h2><ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="ph"><img src="${IM(m[0])}" alt="${esc(m[1])}"></div><h2 id="ct">${l.t}</h2><ul>${l.li.map(x=>`<li>${x}</li>`).join('')}</ul>
  <div class="acts">${m[2]?`<a class="pri" href="${m[2]}" target="_blank" rel="noopener">Подивитися в магазині</a>`:''}<button id="cmore">Усі варіанти</button><button id="cagain">Потрусити ще</button></div>`;
  card.scrollTop=0;ov.classList.add('on');document.body.classList.add('lock');
  const g=globe.getBoundingClientRect(),c=card.getBoundingClientRect();
